@@ -1,0 +1,57 @@
+@startuml
+entity "clients" as clients {
+  * client_id : INT <<PK>>
+  --
+  name : VARCHAR(150)
+  phone : VARCHAR(20)
+  email : VARCHAR(150)
+  date_of_birth : DATE
+  notes : TEXT
+}
+entity "barbers" as barbers {
+  * barber_id : INT <<PK>>
+  --
+  name : VARCHAR(150)
+  phone : VARCHAR(20)
+  specialty : VARCHAR(100)
+  notes : TEXT
+}
+entity "services" as services {
+  * service_id : INT <<PK>>
+  --
+  service_name : VARCHAR(150)
+  duration_min : INT
+  price : DECIMAL(10,2)
+}
+entity "barber_services" as barber_services {
+  * barber_id : INT <<PK>><<FK>>
+  * service_id : INT <<PK>><<FK>>
+}
+entity "availabilities" as availabilities {
+  * id : INT <<PK>>
+  --
+  barber_id : INT <<FK>>
+  day_of_week : SMALLINT
+  start_time : TIME
+  end_time : TIME
+}
+entity "appointments" as appointments {
+  * appointment_id : INT <<PK>>
+  --
+  client_id : INT <<FK>>
+  barber_id : INT <<FK>>
+  service_id : INT <<FK>>
+  appointment_date : DATE
+  start_time : TIME
+  actual_duration_min : INT
+  status : TEXT
+  charged_price : DECIMAL(10,2)
+  notes : TEXT
+}
+clients ||--o{ appointments
+barbers ||--o{ appointments
+services ||--o{ appointments
+barbers ||--o{ availabilities
+barbers }|--|{ barber_services
+services }|--|{ barber_services
+@enduml
